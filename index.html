@@ -10,34 +10,33 @@
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" href="./assets/reader-icon.png" />
-    <link rel="preload" href="./assets/entrance.jpg" as="image" fetchpriority="high" />
+    <link rel="preload" href="./assets/entrance-screen.webp" as="image" fetchpriority="high" />
     <!-- Available on the first HTML paint, before any font, image or app bundle. -->
     <style id="boot-critical">html[data-boot]{background:#0917a8;overflow:hidden}#boot-screen{display:none}html[data-boot] #boot-screen{z-index:10000;isolation:isolate;color:#f3f7ff;--diameter:min(46vh,57vw);--center:46%;cursor:pointer;place-items:center;font:14px/1.5 Manrope,Arial,sans-serif;display:grid;position:fixed;inset:0;overflow:hidden}.boot-back,.boot-optics{pointer-events:none;width:100%;height:100%;position:absolute;inset:0}.boot-back{background:#040b3d}#boot-screen[data-renderer=css] .boot-back{background:radial-gradient(at 50% 46%,#0b46e7,#08199d 48%,#040c55 100%)}.boot-glass{--focus:0%;--tilt:0deg;--ratio:1;top:var(--center);width:var(--diameter);aspect-ratio:1;place-items:center;display:grid;position:absolute;left:50%;transform:translate(-50%,-50%)scale(.72)}html[data-boot=loading] #boot-screen:not([data-renderer]) .boot-glass{visibility:hidden}.boot-glass:before,.boot-glass:after{content:"";transform:translateX(calc(-1 * var(--focus))) rotate(calc(var(--tilt)*1.8)) scaleX(var(--ratio));background:radial-gradient(circle at 35% 33%,#c9eeff63,#0000 30%,#3fb8ff24 56%,#b4e1ff66 70%);border:1px solid #cceeffab;border-radius:50%;position:absolute;inset:0;box-shadow:inset 4px 2px 18px #98dcff96,inset -2px -3px 4px #b4e5ffaa,0 0 42px #67bfff55}.boot-glass:after{transform:translateX(var(--focus)) rotate(var(--tilt)) scaleX(var(--ratio))}.boot-wordmark{opacity:0;fill:currentColor;z-index:1;width:65%}.boot-optics{opacity:0}.boot-copy{opacity:0;top:calc(var(--center) + var(--diameter)*.5 + clamp(24px,6vh,72px));text-align:center;position:absolute}.boot-copy p{margin:0}.boot-caption{color:#ecf5ff;letter-spacing:-.02em;font-size:clamp(14px,1.18vw,18px);font-weight:400}.boot-status{clip-path:inset(50%);width:1px;height:1px;position:absolute;overflow:hidden}.boot-skip{top:max(20px,calc(max(var(--vk-inset-top,0px),env(safe-area-inset-top)) + 18px));right:max(14px,3vw,env(safe-area-inset-right));cursor:pointer;color:#e4eeff;background:0 0;border:0;align-items:center;gap:10px;padding:12px;font:500 12px Manrope,Arial,sans-serif;display:flex;position:absolute}.boot-skip svg{width:20px;transition:transform .3s}#boot-skip:hover svg{transform:translate(4px)}html[data-boot=quiet] #boot-screen{visibility:hidden}html[data-boot=pending] .boot-skip{display:none}html[data-boot=pending] .boot-wordmark{opacity:1}html[data-boot=error] #boot-screen{cursor:default;background:#061064;align-content:center}html[data-boot=error] .boot-copy,html[data-boot=error] .boot-status{opacity:1;clip-path:none;width:auto;height:auto;padding:0 12px;position:static}html[data-boot=error] :is(.boot-optics,.boot-back,.boot-skip,.boot-caption){display:none}.boot-recovery{text-align:center;margin-top:25px;display:none;position:relative}.boot-recovery button,.boot-recovery a{color:inherit;font:inherit;cursor:pointer;background:0 0;border:1px solid #abcaff88;border-radius:8px;margin:4px;padding:12px 18px;text-decoration:none;display:inline-block}#boot-screen button:focus-visible,.boot-recovery a:focus-visible{outline-offset:4px;outline:2px solid #fff}html[data-boot=error] .boot-recovery{display:block}</style>
     <script>
       (() => {
         const root = document.documentElement;
         const requested = new URLSearchParams(location.search).get('intro');
-        let seen = false;
-        try { seen = sessionStorage.getItem('meta:focused') === '1'; } catch { /* optional */ }
-        const home = !location.hash || location.hash === '#start';
-        const quiet = !home || matchMedia('(prefers-reduced-motion: reduce)').matches ||
-          requested === '0' || (seen && requested !== '1');
+        const home = () => ['', '#start', '#/'].includes(location.hash);
+        const returning = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+        const quiet = !home() || returning || matchMedia('(prefers-reduced-motion: reduce)').matches ||
+          requested === '0';
         root.dataset.boot = quiet ? 'quiet' : 'loading';
+        const restore = history.scrollRestoration;
+        if (!quiet && restore) history.scrollRestoration = 'manual';
         let released = false;
         const release = () => {
           if (released) return;
           released = true;
           clearTimeout(deadline);
 
-          if (['loading','pending'].includes(root.dataset.boot)) {
-            try { sessionStorage.setItem('meta:focused','1'); } catch { /* optional */ }
-          }
+          if (!quiet && restore) history.scrollRestoration = restore;
           delete root.dataset.boot;
           document.querySelectorAll('[data-boot-inert]').forEach(el => { el.inert = false; el.removeAttribute('data-boot-inert'); });
           document.getElementById('boot-screen')?.remove();
           window.dispatchEvent(new Event('meta:boot-release'));
         };
-        window.__metaBoot = { release };
+        window.__metaBoot = { release, mounted: () => clearTimeout(deadline) };
         const deadline = setTimeout(() => {
           if (document.getElementById('app')?.childElementCount) { release(); return; }
           root.dataset.boot = 'error';
@@ -46,13 +45,21 @@
         }, 14000);
         window.addEventListener('pageshow', event => { if (event.persisted) release(); });
         // Remember input even while the module graph is still in flight.
+        let touchY;
         const early = event => {
           if (root.dataset.boot !== 'loading') return;
+          if (event.type === 'hashchange' && home()) return;
+          if (event.type === 'touchstart') { touchY = event.touches?.[0]?.clientY; return; }
+          if (event.type === 'touchmove') {
+            const delta = event.touches?.[0]?.clientY - touchY;
+            if (!Number.isFinite(delta) || Math.abs(delta) < 8) return;
+          }
+          if (event.type === 'wheel' && Math.abs(event.deltaY) < 2 && !event.deltaMode) return;
           if (event.type === 'keydown' && !['Escape','Enter',' ','PageDown','ArrowDown'].includes(event.key)) return;
           if (document.getElementById('app')?.childElementCount) release();
           else root.dataset.boot = 'pending';
         };
-        const actions = ['click','wheel','touchmove','keydown','hashchange'];
+        const actions = ['click','wheel','touchstart','touchmove','keydown','hashchange'];
         actions.forEach(type => window.addEventListener(type, early, {passive:true}));
         window.addEventListener('meta:boot-release', () => actions.forEach(type => window.removeEventListener(type, early)), {once:true});
         // The module may still be stalled before DOMContentLoaded when recovery appears.
@@ -61,8 +68,8 @@
         });
       })();
     </script>
-    <script type="module" crossorigin src="./assets/index-V133tqW3.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DiI0k-JD.css">
+    <script type="module" crossorigin src="./assets/index-rNHND9hq.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C5PfIZpG.css">
   </head>
   <body>
     <div id="boot-screen" aria-label="Загрузка Мета">
