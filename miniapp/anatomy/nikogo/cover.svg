@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" fill="none">
+<title>Упавшее дерево в синем лесу. У тёплого дупла горят две крошечные точки.</title>
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#081858"/><stop offset=".38" stop-color="#2549bc"/><stop offset=".7" stop-color="#49bfdd"/><stop offset="1" stop-color="#3644ac"/></linearGradient>
+<radialGradient id="moon"><stop stop-color="#dfffff" stop-opacity=".85"/><stop offset=".43" stop-color="#8ce4ff" stop-opacity=".45"/><stop offset="1" stop-color="#65bfff" stop-opacity="0"/></radialGradient>
+<linearGradient id="bark" x2=".2" y2="1"><stop stop-color="#295bd6"/><stop offset=".68" stop-color="#132669"/><stop offset="1" stop-color="#060e42"/></linearGradient>
+<linearGradient id="rim" x2=".6" y2="1"><stop stop-color="#ffe4ac"/><stop offset=".62" stop-color="#fc8850"/><stop offset="1" stop-color="#bb4f54"/></linearGradient>
+<radialGradient id="hollow" cx=".65" cy="1" r=".86"><stop stop-color="#f69c56"/><stop offset=".41" stop-color="#ba4656"/><stop offset=".8" stop-color="#401a4d"/><stop offset="1" stop-color="#160f3d"/></radialGradient>
+<path id="pine" d="M0 0l-7 36 4-2-12 30 7-5-13 30 12-6-21 34 15-6-22 34 36-9 29 9-16-33 13 5L8 80l11 6L6 55l8 6L3 28l5 8z"/>
+<g id="branch" stroke-linecap="round" stroke="currentColor">
+<path d="M0 0Q42-13 75-83" stroke-width="2.3"/>
+<path d="M9-4Q10-24 0-48Q19-29 12-6M20-12Q23-30 11-52Q36-27 21-12M32-22Q35-40 24-60Q45-39 33-22M44-34Q47-54 39-66Q55-52 45-34M54-48Q54-59 52-74Q62-57 54-48M65-63L64-83L67-66M9-3Q37 2 50-7Q33 5 9-3M24-13Q45-6 68-22Q43-16 24-13M36-24Q56-20 79-39Q58-26 36-24M49-39Q66-34 83-55L49-39M62-59L86-70L65-56" fill="currentColor"/>
+</g>
+<path id="spark" d="M0-6Q.6-.6 5 0Q.6.7 0 6Q-.5.7-5 0Q-.6-.6 0-6" fill="#eefaff"/>
+</defs>
+<rect width="600" height="600" fill="url(#sky)"/>
+<circle cx="364" cy="187" r="205" fill="url(#moon)"/>
+<circle cx="364" cy="187" r="79" fill="#fff3cd"/>
+<path d="M0 308Q204 212 308 282Q331 294 423 241T600 244V503H0" fill="#5689dc"/>
+<g fill="#2851ba" opacity=".8"><use href="#pine" transform="translate(125 125) scale(1.3)"/><use href="#pine" x="198" y="185"/><use href="#pine" x="259" y="216"/><use href="#pine" x="300" y="242"/><use href="#pine" x="337" y="280"/><use href="#pine" x="393" y="236"/><use href="#pine" x="430" y="190"/><use href="#pine" x="487" y="151"/></g>
+<g fill="#142d87"><use href="#pine" transform="translate(45 0) scale(2.4)"/><use href="#pine" transform="translate(144 115) scale(1.8)"/><use href="#pine" transform="translate(232 206) scale(1.4)"/><use href="#pine" transform="translate(496 72) scale(2.2)"/><use href="#pine" transform="translate(562 21) scale(2.6)"/></g>
+<path d="M0 287Q223 319 319 349Q375 325 600 275V600H0Z" fill="#132378"/>
+<g fill="#071446"><path d="M-19 0H63L57 125L129 68L54 151L53 235L136 183L53 257Q50 356 88 402H-15Z"/><path d="M175-9L197-12L194 96L246 62L194 111L190 209L178 325L163 323L174 182L118 108L176 166Z"/><path d="M600-10L557-7L553 128L457 50L553 156L546 268L497 242L544 286L531 409L605 426Z"/></g>
+<path d="M515-3L479 15L448 253L481 123L531 83L483 106Z" fill="#15216e"/>
+<g stroke="#86d5f7" opacity=".7" stroke-width="2"><path d="M198 0L194 97L246 62M193 117L189 209M63 0L57 116M553 166L546 266M477 30L463 133"/></g>
+<g fill="#e1fcff"><circle cx="326" cy="64" r="2"/><circle cx="301" cy="103" r="1.8"/><circle cx="107" cy="55" r="2"/><circle cx="413" cy="82" r="1"/><circle cx="224" cy="149" r="2"/><circle cx="249" cy="37" r="2"/><circle cx="412" cy="132" r="1.3"/><circle cx="152" cy="86" r="1.4"/><circle cx="523" cy="46" r="2"/></g>
+<use href="#spark" x="383" y="51"/><use href="#spark" x="263" y="104"/><use href="#spark" x="112" y="113"/><use href="#spark" x="482" y="188"/>
+<path d="M0 405Q373 378 600 337V600H0Z" fill="#070e3d"/>
+<g transform="rotate(-9 290 400)">
+<path d="M253 356L202 248L238 263L270 319L272 282L293 265L284 355Z" fill="url(#bark)"/>
+<path d="M-62 342Q120 308 261 323L414 314V528L-62 489" fill="url(#bark)"/>
+<g stroke="#477dec" stroke-width="3" opacity=".7"><path d="M-23 369L121 342L193 351L370 331M73 392L196 367L236 375L359 352M168 396L288 379M-20 449L181 414L213 430L303 416M-16 469L110 448M60 478L179 455L267 469M215 268L243 327M295 477L148 490"/></g>
+<path d="M-16 333Q163 295 235 318L278 310L402 307L383 322L295 321L265 345L263 325L211 334L145 323L48 342L53 351Z" fill="#69d6cb"/>
+<path d="M399 308C523 303 547 524 409 533C265 541 262 317 399 308Z" fill="url(#rim)" stroke="#ffdfa1" stroke-width="4"/>
+<g stroke="#a34053" stroke-width="2.3"><path d="M399 319C507 310 536 516 409 524C282 532 279 330 399 319Z"/><path d="M404 333C505 330 508 507 408 509C305 512 288 337 404 333Z"/><path d="M394 344C483 328 506 484 422 499C323 518 303 364 394 344Z"/><path d="M474 345L445 381L453 361L432 373M313 458L355 438L333 453L353 451M398 526L391 494"/></g>
+<path d="M344 437Q333 406 355 372Q397 339 439 361Q488 404 455 465Q420 501 367 473Z" fill="url(#hollow)"/>
+<g fill="#11113d"><path d="M377 460C384 445 401 441 404 432C415 412 442 433 442 453Q452 467 432 481Q401 491 391 478L394 466Z"/><circle cx="425" cy="431" r="10"/><circle cx="405" cy="429" r="7"/></g>
+<g stroke="#ffd19b" stroke-width="1.25"><path d="M390 460L360 450M389 462L358 463M388 464L365 473"/></g><circle cx="408" cy="447" r="3" fill="#ffc58f"/><circle cx="379" cy="460" r="2.8" fill="#ffc58f"/>
+</g>
+<path d="M0 469Q104 524 315 504T600 430V600H0Z" fill="#070e3d"/>
+<g color="#216abc"><use href="#branch" transform="translate(-13 555) rotate(-17) scale(1.9)"/><use href="#branch" transform="translate(591 552) scale(-1.3 1.3) rotate(-20)"/></g>
+<g color="#3dbeb3"><use href="#branch" transform="translate(144 549) rotate(25) scale(1.2)"/><use href="#branch" transform="translate(534 524) rotate(-31) scale(1.23)"/></g>
+<g color="#193887"><use href="#branch" transform="translate(49 612) rotate(30) scale(2.25)"/><use href="#branch" transform="translate(600 613) scale(-2 2) rotate(20)"/></g>
+<g stroke="#ffc28a" stroke-width="4"><path d="M316 547L303 508M331 540L340 519"/></g><path d="M273 522Q287 467 331 499ZM321 518Q346 494 362 525Z" fill="#ff8758"/>
+<g fill="#fadb87"><circle cx="261" cy="542" r="3"/><circle cx="397" cy="521" r="3"/><circle cx="554" cy="360" r="2.5"/><circle cx="280" cy="231" r="3"/><circle cx="148" cy="297" r="2.6"/><circle cx="94" cy="256" r="3"/><circle cx="489" cy="543" r="3"/><circle cx="71" cy="420" r="3"/></g>
+</svg>
