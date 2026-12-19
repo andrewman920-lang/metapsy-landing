@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><title>Третий этаж. Лифт и лестница</title>
+<defs><linearGradient id="metal"><stop stop-color="#b6ceea"/><stop offset=".5" stop-color="#f8f6df"/><stop offset="1" stop-color="#85a6ce"/></linearGradient><pattern id="steps" width="56" height="52" patternUnits="userSpaceOnUse"><path d="M0 0H56V52H0Z" fill="#ffb843"/><path d="M0 21H56V52H0Z" fill="#db572c"/></pattern></defs>
+<path fill="#244397" d="M0 0H640V640H0Z"/><circle cx="430" cy="210" r="151" fill="#ff7648"/>
+<path d="M68 502V144H350V502" fill="#152358"/><path d="M88 502V203H330V502" fill="url(#metal)"/><path stroke="#1b2b68" stroke-width="5" d="M209 203V502"/>
+<path fill="#ffce57" d="M194 185l15-24 15 24Z"/>
+<text font-family="Arial,sans-serif" font-weight="bold" font-size="216" x="377" y="280" fill="#fff1d2">3</text>
+<path fill="#16275e" d="M0 502H640V640H0Z"/><path fill="url(#steps)" d="M160 624V572H216V520H272V468H328V416H384V364H440V312H496V260H552V208H640V640H160Z"/>
+<path d="M165 503L549 147H640" fill="none" stroke="#fff1d2" stroke-width="11" stroke-linecap="round"/><path d="M178 491V575M347 336V419M517 178V268" stroke="#fff1d2" stroke-width="6"/></svg>
