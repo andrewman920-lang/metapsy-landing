@@ -45,22 +45,23 @@ function s() {
 }
 // src/story-reader.ts
 function c(e) {
-	let t = e.dataset.edition, n = document.querySelector("article"), i = Array.from(n.querySelectorAll(":scope > section[id^=\"s\"]")), a = !i.length, o = a ? Array.from(n.children) : i, s = o.at(-1), c = document.querySelector(".story-meter"), l = e.dataset.previous, u = document.querySelector(".related a"), d = () => a || location.hash === "#text", f = () => Math.max(0, o.findIndex((e) => !e.hidden)), p = !a && i.some((e) => "#" + e.id === location.hash), m = () => !!document.querySelector("dialog[open]"), h = "input,select,textarea,button,a,audio,video,canvas,summary,[contenteditable],dialog", g = -1, _ = !1, v = 0;
-	function y(e) {
+	let t = e.dataset.edition, n = document.querySelector("article"), i = Array.from(n.querySelectorAll(":scope > section[id^=\"s\"]")), a = !i.length, o = a ? Array.from(n.children) : i, s = o.at(-1), c = s instanceof HTMLDetailsElement ? s : null, l = c?.lastElementChild ?? s, u = document.querySelector(".story-meter"), d = e.dataset.previous, f = document.querySelector(".related a"), p = () => a || location.hash === "#text", m = () => Math.max(0, o.findIndex((e) => !e.hidden)), h = !a && i.some((e) => "#" + e.id === location.hash), g = () => !!document.querySelector("dialog[open]"), _ = "input,select,textarea,button,a,audio,video,canvas,summary,[contenteditable],dialog", v = -1, y = !1, b = 0;
+	function x(e) {
 		location.hash === "#" + o[e].id ? window.scrollTo(0, 0) : location.hash = o[e].id;
 	}
-	function b(e) {
-		let t = f() + e;
-		!d() && o[t] ? y(t) : location.assign(e > 0 ? u.href : l);
+	function S(e) {
+		let t = m() + e;
+		!p() && o[t] ? x(t) : location.assign(e > 0 ? f.href : d);
 	}
-	let x = i.map((e, t) => {
+	let C = i.map((e, t) => {
 		let n = document.createElement("button");
-		return n.type = "button", n.setAttribute("aria-label", "Перейти к части " + (t + 1) + " из " + i.length), n.onclick = () => y(t), c.append(n), n;
+		return n.type = "button", n.setAttribute("aria-label", "Перейти к части " + (t + 1) + " из " + i.length), n.onclick = () => x(t), u.append(n), n;
 	});
 	if (a) {
-		c.setAttribute("role", "progressbar"), c.setAttribute("aria-label", "Прочитано"), c.setAttribute("aria-valuemax", String(o.length));
+		u.setAttribute("role", "progressbar"), u.setAttribute("aria-label", "Прочитано"), u.setAttribute("aria-valuemax", String(o.length));
 		let e = Number(location.hash.match(/^#p(\d+)$/)?.[1]) - 1;
 		if (o[e]) {
+			c && o[e] === c && (c.open = !0);
 			let t = () => o[e].scrollIntoView({
 				block: "start",
 				behavior: "instant"
@@ -68,62 +69,62 @@ function c(e) {
 			t(), document.fonts.ready.then(t);
 		}
 	}
-	function S() {
-		if (v = 0, p || document.hidden || m()) return;
-		let e = f();
-		if (d()) {
+	function w() {
+		if (b = 0, h || document.hidden || g()) return;
+		let e = m();
+		if (p()) {
 			let t = Math.min(175, innerHeight * .35);
 			for (; e < o.length - 1 && o[e].getBoundingClientRect().bottom < t;) e++;
 		}
-		let n = s.getBoundingClientRect(), i = n.height > 0 && n.bottom <= innerHeight + 1;
-		if (e !== g || i !== _) {
-			if (g = e, _ = i, a) {
-				let t = _ ? o.length : e + 1;
-				c.style.setProperty("--fraction", t / o.length * 100 + "%"), c.setAttribute("aria-valuenow", String(t));
+		let n = l.getBoundingClientRect(), i = (!c || c.open) && n.height > 0 && n.bottom <= innerHeight + 1;
+		if (e !== v || i !== y) {
+			if (v = e, y = i, a) {
+				let t = y ? o.length : e + 1;
+				u.style.setProperty("--fraction", t / o.length * 100 + "%"), u.setAttribute("aria-valuenow", String(t));
 			}
-			x.forEach((t, n) => {
-				t.classList.toggle("passed", n < e || _), n === e ? t.setAttribute("aria-current", "step") : t.removeAttribute("aria-current");
+			C.forEach((t, n) => {
+				t.classList.toggle("passed", n < e || y), n === e ? t.setAttribute("aria-current", "step") : t.removeAttribute("aria-current");
 			}), r(t, {
 				part: e + 1,
 				parts: o.length,
 				continuous: a,
-				finished: _
+				finished: y
 			});
 		}
 	}
-	function C() {
-		v ||= requestAnimationFrame(S);
+	function T() {
+		b ||= requestAnimationFrame(w);
 	}
-	new MutationObserver(S).observe(n, {
+	new MutationObserver(w).observe(n, {
 		subtree: !0,
 		attributes: !0,
 		attributeFilter: ["hidden"]
-	}), new ResizeObserver(C).observe(n), window.addEventListener("scroll", C, { passive: !0 }), window.addEventListener("resize", C), window.addEventListener("pageshow", () => {
-		p ? requestAnimationFrame(() => {
-			p = !1, window.scrollTo({
+	}), new ResizeObserver(T).observe(n), window.addEventListener("scroll", T, { passive: !0 }), window.addEventListener("resize", T), window.addEventListener("pageshow", () => {
+		h ? requestAnimationFrame(() => {
+			h = !1, window.scrollTo({
 				top: 0,
 				behavior: "instant"
-			}), S();
-		}) : C();
-	}), document.addEventListener("visibilitychange", C), document.addEventListener("close", C, !0), document.fonts.ready.then(C), S(), window.addEventListener("keydown", (t) => {
-		t.defaultPrevented || t.repeat || m() || t.ctrlKey || t.metaKey || t.altKey || t.shiftKey || (t.key === "Escape" ? location.assign(e.href) : t.key !== "ArrowLeft" && t.key !== "ArrowRight" || t.target instanceof Element && t.target.closest(h) || window.getSelection()?.isCollapsed && (t.preventDefault(), b(t.key === "ArrowRight" ? 1 : -1)));
+			}), w();
+		}) : T();
+	}), document.addEventListener("visibilitychange", T), document.addEventListener("close", T, !0), document.fonts.ready.then(T), w(), window.addEventListener("keydown", (t) => {
+		t.defaultPrevented || t.repeat || g() || t.ctrlKey || t.metaKey || t.altKey || t.shiftKey || (t.key === "Escape" ? location.assign(e.href) : t.key !== "ArrowLeft" && t.key !== "ArrowRight" || t.target instanceof Element && t.target.closest(_) || window.getSelection()?.isCollapsed && (t.preventDefault(), S(t.key === "ArrowRight" ? 1 : -1)));
 	});
-	let w = null;
+	let E = null;
 	document.addEventListener("touchstart", (e) => {
-		if (w = null, e.touches.length !== 1 || m() || e.target instanceof Element && e.target.closest(h)) return;
+		if (E = null, e.touches.length !== 1 || g() || e.target instanceof Element && e.target.closest(_)) return;
 		let t = e.touches[0];
-		t.clientX < 26 || t.clientX > innerWidth - 26 || (w = {
+		t.clientX < 26 || t.clientX > innerWidth - 26 || (E = {
 			x: t.clientX,
 			y: t.clientY,
 			time: e.timeStamp
 		});
 	}, { passive: !0 }), document.addEventListener("touchcancel", () => {
-		w = null;
+		E = null;
 	}, { passive: !0 }), document.addEventListener("touchend", (e) => {
-		let t = w;
-		if (w = null, !t || e.touches.length || e.timeStamp - t.time > 800 || m()) return;
+		let t = E;
+		if (E = null, !t || e.touches.length || e.timeStamp - t.time > 800 || g()) return;
 		let n = e.changedTouches[0], r = n.clientX - t.x, i = n.clientY - t.y;
-		Math.abs(r) >= 55 && Math.abs(r) > Math.abs(i) * 2 && window.getSelection()?.isCollapsed && b(r < 0 ? 1 : -1);
+		Math.abs(r) >= 55 && Math.abs(r) > Math.abs(i) * 2 && window.getSelection()?.isCollapsed && S(r < 0 ? 1 : -1);
 	}, { passive: !0 });
 }
 var l = document.querySelector(".reader-home[data-edition]");

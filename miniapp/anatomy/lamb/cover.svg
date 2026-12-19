@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><title>Граммофон и звуковая волна</title>
+<rect width="640" height="640" fill="#222450"/><circle cx="330" cy="320" r="248" fill="#464089"/>
+<path d="M470 412Q580 320 450 284" stroke="#eba142" fill="none" stroke-width="33"/>
+<path d="M475 269Q322 240 286 95L97 315Q295 269 450 310Z" fill="#ffbe57"/>
+<ellipse cx="198" cy="202" rx="151" ry="81" transform="rotate(-46 198 202)" fill="#b85c26" stroke="#ffe699" stroke-width="13"/>
+<path d="M102 395H541V518H102Z" fill="#be573a"/><path d="M102 395H541V431H102Z" fill="#ff8566"/>
+<path d="M0 335H132L149 319L161 361L185 272L214 397L245 297L265 382L293 201L330 431L362 294L381 380L405 311L425 354L445 335H640" stroke="#fcf1c7" stroke-width="7" stroke-linejoin="round" fill="none"/>
+<circle cx="449" cy="474" r="17" fill="#ffdf91"/></svg>
