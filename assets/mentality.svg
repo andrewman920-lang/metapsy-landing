@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1536" viewBox="0 0 1024 1536">
+<defs>
+<linearGradient id="bg" x2=".3" y2="1"><stop stop-color="#081147"/><stop offset=".48" stop-color="#102c9c"/><stop offset="1" stop-color="#050d42"/></linearGradient>
+<radialGradient id="light"><stop stop-color="#638afa"/><stop offset=".45" stop-color="#2053ed"/><stop offset="1" stop-color="#091473" stop-opacity="0"/></radialGradient>
+<linearGradient id="glass" x2="1" y2=".23"><stop stop-color="#204eff" stop-opacity="0"/><stop offset=".68" stop-color="#234aff" stop-opacity=".14"/><stop offset=".9" stop-color="#83bdff" stop-opacity=".46"/><stop offset=".98" stop-color="#e0fcff" stop-opacity=".9"/><stop offset="1" stop-color="#709eff"/></linearGradient>
+<linearGradient id="rim" x2="0" y2="1"><stop stop-color="#6999ee"/><stop offset=".29" stop-color="white"/><stop offset=".46" stop-color="#71a7ff"/><stop offset=".65" stop-color="#dcffff"/><stop offset="1" stop-color="#3058cb" stop-opacity="0"/></linearGradient>
+<path id="face" fill="url(#glass)" stroke="url(#rim)" stroke-width="3" d="M-50 525 C240 430 427 543 431 747 Q432 778 423 809 C417 851 490 920 488 937 Q486 952 441 966 Q430 970 445 998 Q451 1011 424 1022 Q449 1038 430 1053 C407 1072 457 1125 404 1140 C359 1151 308 1120 296 1163 Q250 1324 488 1394 L-55 1394Z"/>
+<g id="crowd">
+<use href="#face" x="-432" y="72" opacity="0.21999999999999997"/>
+<use href="#face" x="-396" y="66" opacity="0.2849999999999999"/>
+<use href="#face" x="-360" y="60" opacity="0.35"/>
+<use href="#face" x="-324" y="54" opacity="0.41500000000000004"/>
+<use href="#face" x="-288" y="48" opacity="0.48"/>
+<use href="#face" x="-252" y="42" opacity="0.5449999999999999"/>
+<use href="#face" x="-216" y="36" opacity="0.61"/>
+<use href="#face" x="-180" y="30" opacity="0.675"/>
+<use href="#face" x="-144" y="24" opacity="0.74"/>
+<use href="#face" x="-108" y="18" opacity="0.8049999999999999"/>
+<use href="#face" x="-72" y="12" opacity="0.87"/>
+<use href="#face" x="-36" y="6" opacity="0.935"/>
+<use href="#face" x="0" y="0" opacity="1.0"/>
+</g></defs>
+<path fill="url(#bg)" d="M0 0H1024V1536H0Z"/><ellipse cx="512" cy="905" rx="720" ry="717" fill="url(#light)"/>
+<use href="#crowd"/><use href="#crowd" transform="translate(1024 0) scale(-1 1)"/>
+<g fill="white"><text x="78" y="115" font-family="Arial,sans-serif" font-size="35">Андрей М</text>
+<text x="72" y="272" font-family="Georgia,serif" font-size="119" letter-spacing="-4">Недовольство<tspan x="72" dy="126">менталитетом</tspan></text>
+<path d="M80 1442h11l15 14 15-14h11v30h-11v-17l-15 14-15-14v17H80Zm59 0h39v7h-29v5h26v6h-26v5h29v7h-39Zm44 0h43v8h-16v22h-11v-22h-16Zm40 30 18-30h12l18 30h-12l-3-6h-18l-3 6zm19-13h10l-5-9z" fill-rule="evenodd"/>
+<text x="945" y="1472" text-anchor="end" font-family="Arial,sans-serif" font-size="30">Метапсихоанализ</text></g></svg>
